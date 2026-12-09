@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de presentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* ===== Cores e fontes: azul bebê e dourado (ajuste aqui) ===== */
+:root{
+  --fundo:#eaf4fb; --card:#ffffff; --texto:#20405c; --suave:#5d7890;
+  --destaque:#c9a24b; --destaque-escuro:#a07f2e; --linha:#cfe3f1; --azul:#bcdcf1;
+  --fonte-titulo:'Cormorant Garamond',Georgia,serif;
+  --fonte-texto:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--fonte-texto);line-height:1.35}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:14px}
+header{text-align:center}
+h1{font:italic 600 clamp(1.9rem,4vw,2.6rem)/1.1 var(--fonte-titulo);margin:0;color:var(--texto)}
+header p{margin:4px auto 0;color:var(--suave);font-size:.9rem}
+header::after{content:"";display:block;width:90px;height:2px;margin:10px auto 0;background:var(--destaque)}
+.grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--destaque);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.foto{flex:0 0 auto;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:linear-gradient(135deg,var(--azul),#f4ead0)}
+.corpo{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+h2{font:600 1.2rem/1.1 var(--fonte-titulo);margin:0}
+.desc{margin:0;color:var(--suave);font-size:.78rem;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.preco{font-weight:500;color:var(--destaque-escuro);font-size:.95rem}
+label{font-size:.72rem;color:var(--suave);display:block;margin-bottom:2px}
+input,textarea{width:100%;font:inherit;font-size:.85rem;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:7px;padding:6px 8px}
+textarea{resize:none;flex:1;min-height:44px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+.linha{display:flex;gap:8px;align-items:flex-end}
+.linha>div:first-child{width:58px;flex:none}
+button{font:500 .88rem var(--fonte-texto);background:var(--destaque);color:var(--texto);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+button:hover{background:var(--destaque-escuro);color:#fff}
+.linha button{flex:1}
+.palpite{background:#f6fbff;border-width:2px}
+.palpite .foto{width:48%;align-self:center;margin-top:8px;border-radius:10px}
+.palpite .desc{flex:none;-webkit-line-clamp:2}
+.palpite .corpo{gap:5px}
+.erro{color:#b3261e;font-size:.72rem;margin:0;min-height:0}
+.erro:empty{display:none}
+/* Tela única, sem rolagem: computadores e tablets largos */
+@media (min-width:1000px) and (min-height:620px){
+  body{height:100vh;height:100dvh;overflow:hidden}
+  main{height:100%;padding:14px 16px 16px}
+  .grade{flex:1;min-height:0;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+  /* foto quadrada: a altura define o tamanho e a largura acompanha */
+  .foto{flex:0 0 45%;width:auto;max-width:calc(100% - 24px);min-height:0;align-self:center;margin-top:10px;border-radius:10px}
+  .palpite .foto{flex-basis:27%;width:auto}
+}
+@media (max-width:420px){.grade{grid-template-columns:1fr 1fr;gap:10px}}
+dialog{border:1px solid var(--destaque);border-radius:16px;padding:24px 22px;max-width:370px;width:calc(100% - 32px);text-align:center;color:var(--texto);background:var(--card)}
+dialog::backdrop{background:rgba(32,64,92,.5)}
+dialog h3{font:600 1.6rem var(--fonte-titulo);margin:0 0 4px}
+dialog .resumo{color:var(--suave);margin:0 0 10px}
+dialog .total{font:600 1.9rem var(--fonte-titulo);color:var(--destaque-escuro);margin:0 0 10px}
+#qr{width:200px;height:200px;image-rendering:pixelated;border:1px solid var(--linha);border-radius:8px;padding:6px}
+#codigo{font-size:.76rem;word-break:break-all;background:var(--fundo);border:1px solid var(--linha);border-radius:8px;padding:10px;margin:12px 0;max-height:90px;overflow:auto;text-align:left}
+.acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sec{background:transparent;color:var(--texto);border:1px solid var(--destaque)}
+.sec:hover{background:var(--azul);color:var(--texto)}
+#obrigado-foto{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:14px;border:1px solid var(--destaque)}
+#obrigado-view h3{font-size:2rem}
+#obrigado-view .resumo{margin-bottom:18px}
+[hidden]{display:none!important}
+.nota{font-size:.78rem;color:var(--suave);margin:12px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Lista de presentes Lucas & Luriê</h1>
+    <p>Escolha um presente e pague pelo Pix. Obrigado por celebrar com a gente.</p>
+  </header>
+  <section class="grade" id="grade"></section>
+</main>
+
+<dialog id="modal" aria-labelledby="m-titulo">
+  <div id="pix-view">
+    <h3 id="m-titulo"></h3>
+    <p class="resumo" id="m-resumo"></p>
+    <p class="total" id="m-total"></p>
+    <img id="qr" alt="QR Code Pix">
+    <div id="codigo"></div>
+    <div class="acoes">
+      <button class="sec" id="copiar" type="button">Copiar código Pix</button>
+      <button id="concluir" type="button">Concluir</button>
+    </div>
+    <p class="nota">Abra o app do seu banco, escolha Pix e pague por QR Code ou Copia e Cola. Depois do pagamento, toque em Concluir.</p>
+  </div>
+  <div id="obrigado-view" hidden>
+    <img id="obrigado-foto" alt="" hidden>
+    <h3 id="obrigado-titulo"></h3>
+    <p class="resumo" id="obrigado-msg"></p>
+    <div class="acoes"><button id="fechar" type="button">Fechar</button></div>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÕES — EDITE AQUI
+   ============================================================ */
+const CONFIG = {
+  // Dados do Pix dos noivos
+  pixChave: '+5519998865776',        // CPF, e-mail, telefone (+5516999999999) ou chave aleatória
+  pixNome: 'Lucas Gabriel Valadares Bassi',              // até 25 caracteres
+  pixCidade: 'RIBEIRAO PRETO',                  // até 15 caracteres
+
+  // URL do Apps Script (veja o passo a passo da planilha). Deixe vazio para testar sem gravar.
+  planilhaUrl: 'https://script.google.com/macros/s/AKfycbyZ1ilQ8x2xGEUIYPDUR8nGa7NtZub9zU8lLgubfmDX0Zbr8iP0sJ_JFQ0Hq_art_MyHA/exec',
+
+  valorMinimoPalpite: 1,
+
+  // false = só grava na planilha quando o convidado COPIA o código ou clica em CONCLUIR.
+  // true  = grava também assim que o QR Code aparece (status "Visualizou").
+  registrarAoVisualizar: false,
+
+  // Tela de agradecimento ao clicar em Concluir
+  obrigadoFoto: 'COLOQUE_AQUI_O_LINK_DA_FOTO_DE_AGRADECIMENTO',
+  obrigadoTitulo: 'Muito obrigado!',
+  obrigadoMensagem: 'Seu carinho torna o nosso dia ainda mais especial.'
+};
+
+/* Os 10 presentes. O primeiro (tipo 'palpite') tem valor livre. */
+
+const PRESENTES = [
+  { tipo:'palpite', nome:'Dar palpite e criticar',
+    descricao:'Deixe um palpite (VALOR LIVRE).',
+    imagem:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv6r_pZg0DkvuHSWC0FsxGMpFupa9cpS0BYc09sClIV3UWeQpCgsZqCjsD&s=10' },
+
+  { nome:'Cueca do Noivo', descricao:'Ajude o noivo a comprar a cueca perfeita.', valor:50,
+    imagem:'https://ae-pic-a1.aliexpress-media.com/kf/S24d0dd1cd6124637a99831c3022e0bbdH.jpg' },
+
+  { nome:'Calcinha da Noiva', descricao:'Ajude a noiva a comprar a calcinha perfeita.', valor:100,
+    imagem:'https://i.etsystatic.com/22411396/r/il/fa2727/3472874165/il_1080xN.3472874165_434n.jpg' },
+
+  { nome:'Sapato do Noivo', descricao:'Ajude o noivo a comprar o sapato com o melhor bico.', valor:150,
+    imagem:'https://images.openai.com/static-rsc-4/dbFr85mp9ecprGH3nnxFLh8PheW35jHWrdKd5twcQoOgYcaykCbDy_jxZu_SU97exFunu6d-S3gsxB9onQGK7__M28FFU_aOaRgOhO4uWsKjBUtjzBGxFXGj70E0CCnukrcYYGyrWrtJ7ivkHqgBy6i2-5qOSrHtj2Q8KTST94oC5P3AwUZXeRG5fRxIB7MH?purpose=fullsize' },
+
+  { nome:'Sapato da Noiva', descricao:'Ajude a noiva a comprar seu sapato rústico.', valor:200,
+    imagem:'https://images.openai.com/static-rsc-4/g4D4oAWAS6vdUODdaehEMyhtiaH6UDv6r-dh1N7gILisOUsW4vYhu1OPNwXRyp8YbIKv1EOxTApuIG9x6xtt-iuKOiwk2ecLO90Nom3t9lj0B6TZ3XyhX18xVUnhhasK0xbq9tf024rw--0SO6INfTx6lB7B1nGSg07fPzqYll3VzLK7yF65GL6EvI3HlwPh?purpose=fullsize' },
+
+  { nome:'Corte de Cabelo do Noivo', descricao:'Ajude o noivo com um lindo corte de cabelo.', valor:300,
+    imagem:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNUOEd19YySywoE4AYpMRmqpLw9rVEpN0tsmTl8wvRktPN_f9PV4Ge93Im&s=10' },
+
+  { nome:'Cabelo da Noiva', descricao:'Ajude a noiva a fazer o penteado que se encaixa perfeitamente.', valor:500,
+    imagem:'https://newr7-r7-prod.web.arc-cdn.net/resizer/v2/RP36JMGCEFJ7RD7O2HKT3HDFXY.jpg?auth=4bd4168b98928d4e1121ed2757cfce6b05e930f032df8d9b366a2f14b6b7ce6b&width=509&height=494' },
+
+  { nome:'Jantar do Casal', descricao:'Nosso primeiro jantar casados, vale um banquete.', valor:800,
+    imagem:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1bvJpCo24aG-jSp0Vx4aq_d-jiqwsOcXK_lQd4dQ89A&s=10' },
+
+  { nome:'Hotel do Casal', descricao:'Um belo quarto para descanso.', valor:1000,
+    imagem:'https://www.shutterstock.com/image-photo/creepy-dirty-abandoned-bedroom-cracked-600w-253769623.jpg' },
+
+  { nome:'Viagem do Casal', descricao:'Uma pequena mala que a noiva precisa para viajar.', valor:2000,
+    imagem:'https://i.pinimg.com/736x/05/cf/e3/05cfe362690ce18f7a0e4fd9ef2c4673.jpg' }
+];
+
+
+/* ============================================================
+   PIX (BR Code / EMV + CRC16) — não precisa editar
+   ============================================================ */
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().toUpperCase();
+const campo = (id, v) => id + String(v.length).padStart(2,'0') + v;
+
+function crc16(str){
+  let crc = 0xFFFF;
+  for (let i=0;i<str.length;i++){
+    crc ^= str.charCodeAt(i) << 8;
+    for (let b=0;b<8;b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4,'0');
+}
+
+function gerarPix(valor, txid){
+  const conta = campo('00','br.gov.bcb.pix') + campo('01', CONFIG.pixChave.trim());
+  const p =
+    campo('00','01') +
+    campo('26', conta) +
+    campo('52','0000') +
+    campo('53','986') +
+    campo('54', valor.toFixed(2)) +
+    campo('58','BR') +
+    campo('59', semAcento(CONFIG.pixNome).slice(0,25)) +
+    campo('60', semAcento(CONFIG.pixCidade).slice(0,15)) +
+    campo('62', campo('05', txid)) +
+    '6304';
+  return p + crc16(p);
+}
+
+const novoTxid = () => ('PRES' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase()).replace(/[^A-Z0-9]/g,'').slice(0,25);
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+/* ============================================================
+   Gravação na planilha (Google Apps Script)
+   ============================================================ */
+function registrar(dados){
+  if (!CONFIG.planilhaUrl || CONFIG.planilhaUrl.startsWith('COLE_')) return;
+  try {
+    fetch(CONFIG.planilhaUrl, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(dados)
+    }).catch(()=>{});
+  } catch(e){}
+}
+
+/* ============================================================
+   Interface
+   ============================================================ */
+const grade = document.getElementById('grade');
+const modal = document.getElementById('modal');
+let codigoAtual = '';
+
+function el(tag, props={}, filhos=[]){
+  const n = document.createElement(tag);
+  Object.entries(props).forEach(([k,v]) => k==='class' ? n.className=v : n.setAttribute(k,v));
+  filhos.forEach(f => n.append(f));
+  return n;
+}
+
+function foto(p){
+  const semLink = !p.imagem || p.imagem.startsWith('COLOQUE_');
+  if (semLink) return el('div',{class:'foto','aria-hidden':'true'});
+  const i = el('img',{class:'foto',src:p.imagem,alt:p.nome,loading:'lazy'});
+  return i;
+}
+
+let atual = null; // escolha em andamento: { id, dados, enviados }
+
+function enviar(status){
+  if (!atual || atual.enviados.has(status)) return;
+  atual.enviados.add(status);
+  registrar(Object.assign({}, atual.dados, { id: atual.id, status: status }));
+}
+
+function mostrarPix({titulo, resumo, valor, dados}){
+  const txid = novoTxid();
+  atual = { id: txid, dados: dados, enviados: new Set() };
+  if (CONFIG.registrarAoVisualizar) enviar('Visualizou');
+  codigoAtual = gerarPix(valor, txid);
+  const qr = qrcode(0,'M'); qr.addData(codigoAtual); qr.make();
+  document.getElementById('m-titulo').textContent = titulo;
+  document.getElementById('m-resumo').textContent = resumo;
+  document.getElementById('m-total').textContent = brl(valor);
+  document.getElementById('qr').src = qr.createDataURL(6,2);
+  document.getElementById('codigo').textContent = codigoAtual;
+  document.getElementById('copiar').textContent = 'Copiar código Pix';
+  document.getElementById('pix-view').hidden = false;
+  document.getElementById('obrigado-view').hidden = true;
+  modal.showModal();
+}
+
+function concluir(){
+  enviar('Concluiu');
+  const foto = document.getElementById('obrigado-foto');
+  const semFoto = !CONFIG.obrigadoFoto || CONFIG.obrigadoFoto.startsWith('COLOQUE_');
+  foto.hidden = semFoto;
+  if (!semFoto) foto.src = CONFIG.obrigadoFoto;
+  document.getElementById('obrigado-titulo').textContent = CONFIG.obrigadoTitulo;
+  document.getElementById('obrigado-msg').textContent = CONFIG.obrigadoMensagem;
+  document.getElementById('pix-view').hidden = true;
+  document.getElementById('obrigado-view').hidden = false;
+  // limpa o formulário do palpite para um próximo uso
+  const m = document.getElementById('palpite-msg'), v = document.getElementById('palpite-valor');
+  if (m) m.value = ''; if (v) v.value = '';
+}
+
+function cartaoPalpite(p){
+  const msg = el('textarea',{id:'palpite-msg',maxlength:'500',placeholder:'Seu palpite ou mensagem para os noivos','aria-label':'Seu palpite ou mensagem'});
+  const val = el('input',{id:'palpite-valor',type:'number',inputmode:'decimal',min:CONFIG.valorMinimoPalpite,step:'0.01',placeholder:'R$'});
+  const erro = el('p',{class:'erro',role:'alert'});
+  const btn = el('button',{type:'button'},['Enviar palpite']);
+  btn.onclick = () => {
+    const texto = msg.value.trim().slice(0,500);
+    const valor = Math.round(parseFloat(String(val.value).replace(',','.')) * 100) / 100;
+    if (!texto){ erro.textContent = 'Escreva uma mensagem ou palpite.'; msg.focus(); return; }
+    if (!(valor >= CONFIG.valorMinimoPalpite)){ erro.textContent = 'Informe um valor de pelo menos ' + brl(CONFIG.valorMinimoPalpite) + '.'; val.focus(); return; }
+    erro.textContent = '';
+    mostrarPix({ titulo:'Obrigado pelo palpite!', resumo:p.nome + ' · valor livre', valor,
+      dados:{ presente:p.nome, quantidade:1, valorUnitario:valor, valorTotal:valor, mensagem:texto } });
+  };
+  return el('article',{class:'card palpite'},[
+    foto(p),
+    el('div',{class:'corpo'},[
+      el('h2',{},[p.nome]),
+      el('p',{class:'desc'},[p.descricao]),
+      msg,
+      el('div',{},[el('label',{for:'palpite-valor'},['Valor que deseja dar (R$)']), val]),
+      erro, btn
+    ])
+  ]);
+}
+
+function cartaoPresente(p, idx){
+  const qtd = el('input',{id:'qtd-'+idx,type:'number',min:'1',max:'99',step:'1',value:'1',inputmode:'numeric'});
+  const btn = el('button',{type:'button'},['Presentear']);
+  btn.onclick = () => {
+    const q = Math.min(99, Math.max(1, parseInt(qtd.value,10) || 1));
+    qtd.value = q;
+    const total = Math.round(p.valor * q * 100) / 100;
+    mostrarPix({ titulo:p.nome, resumo:q + (q===1?' unidade':' unidades') + ' × ' + brl(p.valor), valor:total,
+      dados:{ presente:p.nome, quantidade:q, valorUnitario:p.valor, valorTotal:total, mensagem:'' } });
+  };
+  return el('article',{class:'card'},[
+    foto(p),
+    el('div',{class:'corpo'},[
+      el('h2',{},[p.nome]),
+      el('p',{class:'desc'},[p.descricao]),
+      el('div',{class:'preco'},[brl(p.valor)]),
+      el('div',{class:'linha'},[
+        el('div',{},[el('label',{for:'qtd-'+idx},['Quantidade']), qtd]),
+        btn
+      ])
+    ])
+  ]);
+}
+
+PRESENTES.forEach((p,i) => grade.append(p.tipo==='palpite' ? cartaoPalpite(p) : cartaoPresente(p,i)));
+
+document.getElementById('fechar').onclick = () => modal.close();
+document.getElementById('concluir').onclick = concluir;
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+document.getElementById('copiar').onclick = async function(){
+  try { await navigator.clipboard.writeText(codigoAtual); this.textContent = 'Código copiado!'; enviar('Copiou código'); }
+  catch(e){
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('codigo'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    this.textContent = 'Selecionado: copie manualmente';
+  }
+};
+</script>
+</body>
+</html>
