@@ -103,9 +103,9 @@ body{font-family:Cormorant,Georgia,serif;font-weight:500;color:var(--azul-tinta)
   background-size:300% 100%;background-position:130% 0;animation:brilho 6s ease-in-out 1s infinite;mix-blend-mode:soft-light}
 @keyframes brilho{45%,100%{background-position:-30% 0}}
 
-.guarda{background:#c3d9ec url(assets/linho.webp);background-size:230px;box-shadow:inset calc(var(--u)*-9) 0 calc(var(--u)*9) calc(var(--u)*-7) rgba(40,66,96,.38);display:flex;align-items:center;justify-content:center}
+.guarda{background:var(--branco) url(assets/papel.webp);background-size:420px;box-shadow:inset calc(var(--u)*-9) 0 calc(var(--u)*9) calc(var(--u)*-7) rgba(90,70,35,.30);display:flex;align-items:center;justify-content:center}
 .guarda::before{content:"";position:absolute;inset:calc(var(--u)*5);border:1px solid var(--ouro);outline:1px solid rgba(184,147,63,.5);outline-offset:calc(var(--u)*-1.5)}
-.guarda img{width:44%;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.guarda img{width:44%;opacity:.4;mix-blend-mode:multiply}
 
 /* páginas */
 .moldura{position:absolute;inset:calc(var(--u)*3.5);border:1px solid rgba(184,147,63,.75)}
@@ -258,18 +258,17 @@ select:focus-visible,#rsvp input:focus-visible,.stepper button:focus-visible,.bo
 .som.mudo .onda{display:none}.som.mudo .corte{display:block}
 @media (prefers-reduced-motion:reduce){.botao.enviando,.botao.confirmado,.botao.falhou,.nome-campo{animation:none}.selo.ativo{animation:none;opacity:1}.selo.ativo .marca circle,.selo.ativo .marca path{animation:none;stroke-dashoffset:0}.selo.ativo .msg-selo{animation:none;opacity:1}.selo.ativo .petalas i,.selo.ativo .brilho{animation:none}}
 
-/* ---------- pontas que se enrolam ao virar a folha ---------- */
-.folha.virando .face{--c:calc(var(--s) * var(--u) * 26)}
-.folha.virando .frente{clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
-.folha.virando .verso{clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
-.curva{position:absolute;display:none;width:var(--c,0);height:var(--c,0);z-index:8;pointer-events:none;filter:drop-shadow(-3px 4px 4px rgba(40,32,20,.45))}
-.virando .curva{display:block}
+/* ---------- ponta de baixo que se enrola ao virar a folha ---------- */
+.folha.virando .face{--c:calc(var(--s) * var(--u) * 50)}
+.folha.virando .frente{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.folha.virando .verso{clip-path:polygon(0 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+.curva{position:absolute;display:none;width:var(--c,0);height:var(--c,0);z-index:8;pointer-events:none;filter:drop-shadow(-4px 5px 5px rgba(40,32,20,.5))}
+.virando .curva.b{display:block}
+.curva.a{display:none!important}
 .curva b{position:absolute;inset:0;display:block;
   clip-path:polygon(0 0,0 42%,4% 66%,14% 84%,32% 95%,58% 99.5%,100% 100%);
   background:linear-gradient(to bottom left,#8f7e5a 46%,#fff9ea 55%,#f1e8d1 70%,#d6c9a8 100%)}
-.frente .curva.a{top:0;right:0}
 .frente .curva.b{bottom:0;right:0}.frente .curva.b b{transform:scaleY(-1)}
-.verso .curva.a{top:0;left:0}.verso .curva.a b{transform:scaleX(-1)}
 .verso .curva.b{bottom:0;left:0}.verso .curva.b b{transform:scale(-1,-1)}
 
 /* folhas secas ao vento */
