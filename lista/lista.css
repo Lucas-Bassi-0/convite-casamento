@@ -54,3 +54,7 @@ li.novo{animation:novo 6s ease-out}
 .vazio{display:block;padding:14px 4px;font-style:italic;text-align:center;color:#5d7690;border:0!important}
 .voltar{text-align:center;margin-top:26px}
 @media (prefers-reduced-motion:reduce){li.novo{animation:none;background:rgba(214,178,86,.25)}}
+
+.som{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:5;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--ouro-escuro);background:rgba(253,249,242,.92);border:1px solid var(--ouro);box-shadow:0 3px 8px rgba(70,55,25,.22)}
+.som svg{width:22px;height:22px;fill:currentColor}.som .off{display:none}.som.mudo .on{display:none}.som.mudo .off{display:block}
+.som:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}.som[hidden]{display:none}

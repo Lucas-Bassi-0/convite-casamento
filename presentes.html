@@ -17,8 +17,13 @@
   --fonte-texto:'Jost',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--fonte-texto);line-height:1.35}
-main{max-width:1280px;margin:0 auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:14px}
+body{margin:0;background:#cbdeef url(assets/fundo.webp);background-size:240px 300px;color:var(--texto);font-family:var(--fonte-texto);line-height:1.35}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(255,253,247,.78),rgba(255,253,247,.2) 60%,transparent 80%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(82,118,156,.28))}
+body::after{content:"";position:fixed;inset:8px;border:1px solid rgba(160,124,45,.6);outline:1px solid rgba(160,124,45,.28);outline-offset:-5px;pointer-events:none}
+.fundo{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fundo img{position:absolute;width:clamp(110px,26vmin,260px);height:auto;filter:drop-shadow(0 2px 2px rgba(52,86,122,.25))}
+.fundo img:first-child{top:0;left:0}.fundo img:last-child{right:0;bottom:0;transform:rotate(180deg)}
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:14px}
 header{text-align:center}
 h1{font:italic 600 clamp(1.9rem,4vw,2.6rem)/1.1 var(--fonte-titulo);margin:0;color:var(--texto)}
 header p{margin:4px auto 0;color:var(--suave);font-size:.9rem}
@@ -69,6 +74,7 @@ dialog .total{font:600 1.9rem var(--fonte-titulo);color:var(--destaque-escuro);m
 </style>
 </head>
 <body>
+<div class="fundo" aria-hidden="true"><img src="assets/ramo.svg" alt=""><img src="assets/ramo.svg" alt=""></div>
 <main>
   <header>
     <h1>Lista de presentes Lucas & Luriê</h1>
