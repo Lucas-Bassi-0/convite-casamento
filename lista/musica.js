@@ -15,8 +15,14 @@
     if (!audio) { audio = new Audio("../" + cfg.musica); audio.loop = true; audio.volume = 0.8; }
     var p = audio.play(); if (p && p.catch) p.catch(function () {});
   }
-  function primeiro() { tocar(); }
-  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, primeiro, { once: true, passive: true }); });
+  var eventos = ["pointerup", "touchend", "click", "keydown"];
+  function primeiro() {
+    if (!ligado) return;
+    tocar();
+    if (audio && !audio.paused) eventos.forEach(function (ev) { document.removeEventListener(ev, primeiro, true); });
+  }
+  // o navegador só libera o som depois de um toque/clique de verdade; tenta a cada um até tocar
+  eventos.forEach(function (ev) { document.addEventListener(ev, primeiro, true); });
   btn.addEventListener("click", function (e) {
     e.stopPropagation(); ligado = !ligado;
     try { localStorage.setItem("som", ligado ? "1" : "0"); } catch (x) {}
