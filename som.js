@@ -60,7 +60,7 @@
   function tocarMusica() {
     if (!cfg.musica) return;
     try {
-      if (!musica) { musica = new Audio(cfg.musica); musica.loop = true; musica.volume = 0.6; }
+      if (!musica) { musica = new Audio(cfg.musica); musica.loop = true; musica.volume = 0.8; }
       var p = musica.play(); if (p && p.catch) p.catch(function () {});
     } catch (e) {}
   }
