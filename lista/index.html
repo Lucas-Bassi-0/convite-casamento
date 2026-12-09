@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de presença · L &amp; L</title>
+<meta name="description" content="Veja quem já confirmou presença no casamento.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#c5daec">
+<link rel="icon" href="../assets/monograma.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lista.css">
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><img src="../assets/ramo.svg" alt=""><img src="../assets/ramo.svg" alt=""></div>
+<main>
+  <header class="topo">
+    <img class="brasao" src="../assets/brasao.svg" alt="Brasão L e L">
+    <h1>Lista de presença</h1>
+    <img class="filete" src="../assets/filete.svg" alt="">
+    <p class="sub">Procure seu nome para saber se a confirmação foi registrada.</p>
+  </header>
+
+  <div class="busca">
+    <label class="so-leitor" for="busca">Pesquisar meu nome</label>
+    <input id="busca" type="search" placeholder="Pesquisar meu nome" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+    <button type="button" id="limpar" aria-label="Limpar pesquisa" hidden>&times;</button>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite">Carregando a lista…</p>
+  <p id="sem-resultado" class="sem-resultado" hidden>Não encontramos esse nome. Se ainda não confirmou, <a href="../">abra o convite</a> e confirme sua presença.</p>
+
+  <section class="colunas" aria-label="Convidados confirmados">
+    <article class="coluna" id="col-noiva" aria-labelledby="t-noiva">
+      <h2 id="t-noiva">Família da noiva <span class="conta" id="n-noiva">0</span></h2>
+      <ul id="lista-noiva"></ul>
+    </article>
+    <article class="coluna" id="col-noivo" aria-labelledby="t-noivo">
+      <h2 id="t-noivo">Família do noivo <span class="conta" id="n-noivo">0</span></h2>
+      <ul id="lista-noivo"></ul>
+    </article>
+  </section>
+  <p class="voltar"><a href="../">Voltar ao convite</a></p>
+</main>
+<script src="../config.js"></script>
+<script src="lista.js"></script>
+</body>
+</html>
