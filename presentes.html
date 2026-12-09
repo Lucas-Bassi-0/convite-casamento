@@ -39,10 +39,6 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 button{font:500 .88rem var(--fonte-texto);background:var(--destaque);color:var(--texto);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
 button:hover{background:var(--destaque-escuro);color:#fff}
 .linha button{flex:1}
-.palpite{background:#f6fbff;border-width:2px}
-.palpite .foto{width:48%;align-self:center;margin-top:8px;border-radius:10px}
-.palpite .desc{flex:none;-webkit-line-clamp:2}
-.palpite .corpo{gap:5px}
 .erro{color:#b3261e;font-size:.72rem;margin:0;min-height:0}
 .erro:empty{display:none}
 /* Tela única, sem rolagem: computadores e tablets largos */
@@ -130,32 +126,37 @@ const CONFIG = {
 /* Os 10 presentes. O primeiro (tipo 'palpite') tem valor livre. */
 
 const PRESENTES = [
-  { tipo:'palpite', nome:'Dar palpite e criticar',
-    descricao:'Deixe um palpite (VALOR LIVRE).',
-    imagem:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv6r_pZg0DkvuHSWC0FsxGMpFupa9cpS0BYc09sClIV3UWeQpCgsZqCjsD&s=10' },
 
-  { nome:'Cueca do Noivo', descricao:'Ajude o noivo a comprar a cueca perfeita.', valor:50,
+  {
+    tipo:'palpite',
+    nome:'Dar palpite e criticar',
+    descricao:'Deixe seu palpite para os noivos.',
+    valor:100,
+    imagem:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv6r_pZg0DkvuHSWC0FsxGMpFupa9cpS0BYc09sClIV3UWeQpCgsZqCjsD&s=10'
+  },
+
+  { nome:'Cueca do Noivo', descricao:'Ajude o noivo a comprar a cueca perfeita.', valor:200,
     imagem:'https://ae-pic-a1.aliexpress-media.com/kf/S24d0dd1cd6124637a99831c3022e0bbdH.jpg' },
 
-  { nome:'Calcinha da Noiva', descricao:'Ajude a noiva a comprar a calcinha perfeita.', valor:100,
+  { nome:'Calcinha da Noiva', descricao:'Ajude a noiva a comprar a calcinha perfeita.', valor:300,
     imagem:'https://i.etsystatic.com/22411396/r/il/fa2727/3472874165/il_1080xN.3472874165_434n.jpg' },
 
-  { nome:'Sapato do Noivo', descricao:'Ajude o noivo a comprar o sapato com o melhor bico.', valor:150,
+  { nome:'Sapato do Noivo', descricao:'Ajude o noivo a comprar o sapato com o melhor bico.', valor:400,
     imagem:'https://images.openai.com/static-rsc-4/dbFr85mp9ecprGH3nnxFLh8PheW35jHWrdKd5twcQoOgYcaykCbDy_jxZu_SU97exFunu6d-S3gsxB9onQGK7__M28FFU_aOaRgOhO4uWsKjBUtjzBGxFXGj70E0CCnukrcYYGyrWrtJ7ivkHqgBy6i2-5qOSrHtj2Q8KTST94oC5P3AwUZXeRG5fRxIB7MH?purpose=fullsize' },
 
-  { nome:'Sapato da Noiva', descricao:'Ajude a noiva a comprar seu sapato rústico.', valor:200,
+  { nome:'Sapato da Noiva', descricao:'Ajude a noiva a comprar seu sapato rústico.', valor:500,
     imagem:'https://images.openai.com/static-rsc-4/g4D4oAWAS6vdUODdaehEMyhtiaH6UDv6r-dh1N7gILisOUsW4vYhu1OPNwXRyp8YbIKv1EOxTApuIG9x6xtt-iuKOiwk2ecLO90Nom3t9lj0B6TZ3XyhX18xVUnhhasK0xbq9tf024rw--0SO6INfTx6lB7B1nGSg07fPzqYll3VzLK7yF65GL6EvI3HlwPh?purpose=fullsize' },
 
-  { nome:'Corte de Cabelo do Noivo', descricao:'Ajude o noivo com um lindo corte de cabelo.', valor:300,
+  { nome:'Corte de Cabelo do Noivo', descricao:'Ajude o noivo com um lindo corte de cabelo.', valor:600,
     imagem:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNUOEd19YySywoE4AYpMRmqpLw9rVEpN0tsmTl8wvRktPN_f9PV4Ge93Im&s=10' },
 
-  { nome:'Cabelo da Noiva', descricao:'Ajude a noiva a fazer o penteado que se encaixa perfeitamente.', valor:500,
+  { nome:'Cabelo da Noiva', descricao:'Ajude a noiva a fazer o penteado que se encaixa perfeitamente.', valor:800,
     imagem:'https://newr7-r7-prod.web.arc-cdn.net/resizer/v2/RP36JMGCEFJ7RD7O2HKT3HDFXY.jpg?auth=4bd4168b98928d4e1121ed2757cfce6b05e930f032df8d9b366a2f14b6b7ce6b&width=509&height=494' },
 
-  { nome:'Jantar do Casal', descricao:'Nosso primeiro jantar casados, vale um banquete.', valor:800,
+  { nome:'Jantar do Casal', descricao:'Nosso primeiro jantar casados, vale um banquete.', valor:1000,
     imagem:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1bvJpCo24aG-jSp0Vx4aq_d-jiqwsOcXK_lQd4dQ89A&s=10' },
 
-  { nome:'Hotel do Casal', descricao:'Um belo quarto para descanso.', valor:1000,
+  { nome:'Hotel do Casal', descricao:'Um belo quarto para descanso.', valor:1500,
     imagem:'https://www.shutterstock.com/image-photo/creepy-dirty-abandoned-bedroom-cracked-600w-253769623.jpg' },
 
   { nome:'Viagem do Casal', descricao:'Uma pequena mala que a noiva precisa para viajar.', valor:2000,
@@ -268,32 +269,79 @@ function concluir(){
   document.getElementById('pix-view').hidden = true;
   document.getElementById('obrigado-view').hidden = false;
   // limpa o formulário do palpite para um próximo uso
-  const m = document.getElementById('palpite-msg'), v = document.getElementById('palpite-valor');
-  if (m) m.value = ''; if (v) v.value = '';
+  const m = document.getElementById('palpite-msg');
+  const q = document.getElementById('qtd-0');
+
+  if (m) m.value = '';
+  if (q) q.value = '1';
 }
 
-function cartaoPalpite(p){
-  const msg = el('textarea',{id:'palpite-msg',maxlength:'500',placeholder:'Seu palpite ou mensagem para os noivos','aria-label':'Seu palpite ou mensagem'});
-  const val = el('input',{id:'palpite-valor',type:'number',inputmode:'decimal',min:CONFIG.valorMinimoPalpite,step:'0.01',placeholder:'R$'});
+function cartaoPalpite(p, idx){
+  const msg = el('textarea',{
+    id:'palpite-msg',
+    maxlength:'500',
+    placeholder:'Escreva seu palpite ou mensagem para os noivos...',
+    'aria-label':'Seu palpite ou mensagem'
+  });
+
+  const qtd = el('input',{
+    id:'qtd-'+idx,
+    type:'number',
+    min:'1',
+    max:'99',
+    step:'1',
+    value:'1',
+    inputmode:'numeric'
+  });
+
   const erro = el('p',{class:'erro',role:'alert'});
-  const btn = el('button',{type:'button'},['Enviar palpite']);
+  const btn = el('button',{type:'button'},['Presentear']);
+
   btn.onclick = () => {
     const texto = msg.value.trim().slice(0,500);
-    const valor = Math.round(parseFloat(String(val.value).replace(',','.')) * 100) / 100;
-    if (!texto){ erro.textContent = 'Escreva uma mensagem ou palpite.'; msg.focus(); return; }
-    if (!(valor >= CONFIG.valorMinimoPalpite)){ erro.textContent = 'Informe um valor de pelo menos ' + brl(CONFIG.valorMinimoPalpite) + '.'; val.focus(); return; }
+    const q = Math.min(99, Math.max(1, parseInt(qtd.value,10) || 1));
+
+    qtd.value = q;
+
+    if (!texto){
+      erro.textContent = 'Escreva um palpite ou mensagem para os noivos.';
+      msg.focus();
+      return;
+    }
+
     erro.textContent = '';
-    mostrarPix({ titulo:'Obrigado pelo palpite!', resumo:p.nome + ' · valor livre', valor,
-      dados:{ presente:p.nome, quantidade:1, valorUnitario:valor, valorTotal:valor, mensagem:texto } });
+
+    const total = Math.round(p.valor * q * 100) / 100;
+
+    mostrarPix({
+      titulo:p.nome,
+      resumo:q + (q===1?' unidade':' unidades') + ' × ' + brl(p.valor),
+      valor:total,
+      dados:{
+        presente:p.nome,
+        quantidade:q,
+        valorUnitario:p.valor,
+        valorTotal:total,
+        mensagem:texto
+      }
+    });
   };
-  return el('article',{class:'card palpite'},[
+
+  return el('article',{class:'card'},[
     foto(p),
     el('div',{class:'corpo'},[
       el('h2',{},[p.nome]),
       el('p',{class:'desc'},[p.descricao]),
       msg,
-      el('div',{},[el('label',{for:'palpite-valor'},['Valor que deseja dar (R$)']), val]),
-      erro, btn
+      el('div',{class:'preco'},[brl(p.valor)]),
+      el('div',{class:'linha'},[
+        el('div',{},[
+          el('label',{for:'qtd-'+idx},['Quantidade']),
+          qtd
+        ]),
+        btn
+      ]),
+      erro
     ])
   ]);
 }
@@ -322,7 +370,7 @@ function cartaoPresente(p, idx){
   ]);
 }
 
-PRESENTES.forEach((p,i) => grade.append(p.tipo==='palpite' ? cartaoPalpite(p) : cartaoPresente(p,i)));
+PRESENTES.forEach((p,i) => grade.append(p.tipo==='palpite' ? cartaoPalpite(p,i) : cartaoPresente(p,i)));
 
 document.getElementById('fechar').onclick = () => modal.close();
 document.getElementById('concluir').onclick = concluir;
