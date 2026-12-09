@@ -228,6 +228,7 @@
       if (cancelado || Math.abs(e.clientX - a.x) > 10 || Math.abs(e.clientY - a.y) > 10) return;
       var r = livro.getBoundingClientRect();
       if (atual === 0) ir(1);
+      else if (e.clientX < r.left) ir(atual - 1);          // toque na página da esquerda: volta
       else if (folhas[atual].classList.contains("sem-toque")) return;
       else if (e.clientX < r.left + r.width * 0.3) ir(atual - 1);
       else if (atual < N - 1) ir(atual + 1);
