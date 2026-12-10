@@ -120,6 +120,7 @@
       f.querySelector(".frente").setAttribute("aria-hidden", ativa ? "false" : "true");
       if (ativa) f.removeAttribute("inert"); else f.setAttribute("inert", "");
       f.querySelector(".frente").style.pointerEvents = ativa ? "" : "none";
+      f.classList.toggle("pagina-atual", ativa);
     });
     livro.classList.toggle("aberto", atual > 0);
     voltar.disabled = atual === 0;
