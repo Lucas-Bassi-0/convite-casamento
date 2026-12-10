@@ -12,7 +12,8 @@
   var GRUPOS = window.CONVIDADOS || [];
 
   function norm(t) { return String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim(); }
-  function fone(d) { return "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4); }
+  function fone(p) { var d = p.t; if (p.f) return p.f; return "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4); }
+  function zap(p) { return p.f || p.t.length > 11 ? p.t : "55" + p.t; }
   function quando(iso) {
     var d = new Date(iso); if (isNaN(d)) return "";
     var s = d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
@@ -52,15 +53,16 @@
     li.appendChild(topo);
     var sub = el("div", "p-sub");
     if (conf) sub.appendChild(el("span", "quando", "Confirmou em " + quando(conf)));
-    if (p.i) sub.appendChild(el("span", "idade", p.i + " · sem telefone"));
+    if (!p.t) sub.appendChild(el("span", "idade", (p.i ? p.i + " · " : "") + "sem telefone"));
+    else if (p.i) sub.appendChild(el("span", "idade", p.i));
     if (sub.childNodes.length) li.appendChild(sub);
     if (p.t) {
       var cx = el("div", "p-fone");
-      cx.appendChild(el("span", "numero", fone(p.t)));
+      cx.appendChild(el("span", "numero", fone(p)));
       var bc = el("button", "acao"); bc.type = "button"; bc.setAttribute("aria-label", "Copiar telefone de " + p.n);
       bc.innerHTML = ICONE_COPIAR + '<span class="t">Copiar</span>';
-      bc.addEventListener("click", function () { copiar(fone(p.t), bc); });
-      var bw = el("a", "acao zap"); bw.href = "https://wa.me/55" + p.t; bw.target = "_blank"; bw.rel = "noopener"; bw.setAttribute("aria-label", "Chamar " + p.n + " no WhatsApp");
+      bc.addEventListener("click", function () { copiar(fone(p), bc); });
+      var bw = el("a", "acao zap"); bw.href = "https://wa.me/" + zap(p); bw.target = "_blank"; bw.rel = "noopener"; bw.setAttribute("aria-label", "Chamar " + p.n + " no WhatsApp");
       bw.innerHTML = ICONE_ZAP + '<span class="t">WhatsApp</span>';
       cx.appendChild(bc); cx.appendChild(bw);
       li.appendChild(cx);
