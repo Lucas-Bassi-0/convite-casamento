@@ -198,7 +198,7 @@
 
   // toque e arraste: a folha acompanha o dedo
   livro.addEventListener("pointerdown", function (e) {
-    if (quadro !== null || e.button > 0 || e.target.closest("a,button,input,select,textarea,label")) return;
+    if (quadro !== null || e.button > 0 || e.target.closest("a,button,input,select,textarea,label,[data-sem-arraste]")) return;
     arraste = { x: e.clientX, y: e.clientY, folha: null, dir: 0, ux: e.clientX, ut: e.timeStamp, v: 0 };
     try { livro.setPointerCapture(e.pointerId); } catch (err) {}
   });

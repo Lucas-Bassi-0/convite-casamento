@@ -15,20 +15,27 @@
 <main>
   <header class="topo">
     <img class="brasao" src="../assets/brasao.svg" alt="Brasão L e L">
-    <h1>Lista de presença</h1>
+    <h1>Lista de convidados</h1>
     <img class="filete" src="../assets/filete.svg" alt="">
-    <p class="sub">Procure seu nome para saber se a confirmação foi registrada.</p>
+    <p class="sub">Acompanhe quem já confirmou presença.</p>
   </header>
 
+  <p id="resumo" class="resumo" aria-live="polite"></p>
+
   <div class="busca">
-    <label class="so-leitor" for="busca">Pesquisar meu nome</label>
-    <input id="busca" type="search" placeholder="Pesquisar meu nome" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+    <label class="so-leitor" for="busca">Pesquisar por nome ou telefone</label>
+    <input id="busca" type="search" placeholder="Pesquisar por nome ou telefone" autocomplete="off" enterkeyhint="search">
     <button type="button" id="limpar" aria-label="Limpar pesquisa" hidden>&times;</button>
   </div>
-  <p id="status" class="status" role="status" aria-live="polite">Carregando a lista…</p>
-  <p id="sem-resultado" class="sem-resultado" hidden>Não encontramos esse nome. Se ainda não confirmou, <a href="../">abra o convite</a> e confirme sua presença.</p>
+  <div class="filtros" role="group" aria-label="Mostrar">
+    <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button type="button" data-f="sim" aria-pressed="false">Confirmados</button>
+    <button type="button" data-f="nao" aria-pressed="false">Pendentes</button>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite">Carregando confirmações…</p>
+  <p id="sem-resultado" class="sem-resultado" hidden>Nenhum convidado encontrado com esse filtro.</p>
 
-  <section class="colunas" aria-label="Convidados confirmados">
+  <section class="colunas" aria-label="Convidados">
     <article class="coluna" id="col-noiva" aria-labelledby="t-noiva">
       <h2 id="t-noiva">Família da noiva <span class="conta" id="n-noiva">0</span></h2>
       <ul id="lista-noiva"></ul>
@@ -38,9 +45,15 @@
       <ul id="lista-noivo"></ul>
     </article>
   </section>
+
+  <section class="coluna fora" id="fora" hidden aria-labelledby="t-fora">
+    <h2 id="t-fora">Confirmações fora da lista <span class="conta" id="n-fora">0</span></h2>
+    <ul id="lista-fora"></ul>
+  </section>
   <p class="voltar"><a href="../">Voltar ao convite</a></p>
 </main>
 <script src="../config.js"></script>
+<script src="../convidados.js"></script>
 <button id="som" class="som" type="button" aria-label="Desligar a música" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M4 9v6h4l5 4V5L8 9H4Zm11.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2Zm-2-7.7v2.1a6 6 0 0 1 0 11.2v2.1a8 8 0 0 0 0-15.4Z"/><path class="off" d="M4 9v6h4l5 4V5L8 9H4Zm11 .6 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1-2.1-2.1Z"/></svg></button>
 <script src="lista.js"></script>
 <script src="musica.js"></script>

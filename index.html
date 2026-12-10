@@ -115,7 +115,7 @@
           <h2 class="revela">Confirme sua presença</h2>
           <img class="filete revela" src="assets/filete.svg" alt="">
           <form id="rsvp" class="revela" novalidate autocomplete="off">
-            <div class="campo">
+            <div class="campo campo-familia">
               <label class="so-leitor" for="familia">Família</label>
               <select id="familia" required>
                 <option value="" selected>Selecione a família</option>
@@ -123,10 +123,17 @@
                 <option value="noivo">Família do noivo</option>
               </select>
             </div>
-            <div class="campo">
-              <label for="nome">Seu nome</label>
-              <input id="nome" type="text" maxlength="80" autocomplete="name" placeholder="Nome completo">
+            <div class="campo campo-nome">
+              <label for="nome">Seu nome ou telefone</label>
+              <input id="nome" type="text" maxlength="80" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" placeholder="Nome ou telefone com DDD">
+              <ul id="sugestoes" class="sugestoes" role="listbox" aria-label="Convidados encontrados" data-sem-arraste hidden></ul>
+              <p id="sem-nome" class="nota-grupo" role="status" hidden>Não encontramos esse nome na lista. Confira como está escrito ou fale com os noivos.</p>
             </div>
+            <fieldset id="grupo" class="conv-grupo" data-sem-arraste hidden>
+              <legend>Quem vai confirmar presença?</legend>
+              <div id="pessoas"></div>
+              <p class="nota-grupo">Quem ficar sem marcar poderá confirmar depois.</p>
+            </fieldset>
             <p id="erro" class="erro" role="alert"></p>
             <button type="submit" id="confirmar" class="botao"><i class="spin" aria-hidden="true"></i><span class="rot">Confirmar</span></button>
             <button type="button" id="outros" class="link" hidden>Confirmar outras pessoas</button>
@@ -176,6 +183,7 @@
 <script src="config.js"></script>
 <script src="som.js"></script>
 <script src="livro.js"></script>
+<script src="convidados.js"></script>
 <script src="rsvp.js"></script>
 <script src="folhas.js"></script>
 </body>
