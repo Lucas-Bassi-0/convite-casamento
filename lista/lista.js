@@ -53,8 +53,8 @@
     li.appendChild(topo);
     var sub = el("div", "p-sub");
     if (conf) sub.appendChild(el("span", "quando", "Confirmou em " + quando(conf)));
-    if (!p.t) sub.appendChild(el("span", "idade", (p.i ? p.i + " · " : "") + "sem telefone"));
-    else if (p.i) sub.appendChild(el("span", "idade", p.i));
+    if (p.c) sub.appendChild(el("span", "cat " + p.c, p.c === "np" ? "Não pagante" : "Meio pagante"));
+    if (!p.t) sub.appendChild(el("span", "idade", "sem telefone"));
     if (sub.childNodes.length) li.appendChild(sub);
     if (p.t) {
       var cx = el("div", "p-fone");

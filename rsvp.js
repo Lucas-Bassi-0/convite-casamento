@@ -127,7 +127,6 @@
       else {
         livres++;
         if (p === escolhido.p) cb.checked = true;
-        if (p.i) { var id = document.createElement("span"); id.className = "idade"; id.textContent = p.i; lb.appendChild(id); }
       }
       cb.addEventListener("change", limparErro);
       pessoasBox.appendChild(lb);

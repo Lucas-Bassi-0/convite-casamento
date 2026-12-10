@@ -91,3 +91,6 @@ li.novo{animation:novo 6s ease-out}
 .fora[hidden]{display:none}
 .fora ul{list-style:none}
 .coluna .vazio{display:block;padding:12px 4px;font-style:italic;text-align:center;color:#5d7690}
+.p-sub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.cat{font-style:normal;font-weight:600;font-size:.92em;padding:0 10px;border-radius:99px;color:#6b4a1a;background:rgba(214,178,86,.28);border:1px solid rgba(184,147,63,.7)}
+.cat.mp{background:rgba(197,218,236,.8);border-color:#7f9bb8;color:#27425c}
