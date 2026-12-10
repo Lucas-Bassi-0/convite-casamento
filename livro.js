@@ -222,6 +222,16 @@
     pintar(arraste.folha);
   });
 
+  // na folha de confirmação, o toque só vira a página enquanto nada foi preenchido
+  function formIniciado(f) {
+    var campos = f.querySelectorAll("#rsvp input, #rsvp select, #rsvp textarea");
+    for (var k = 0; k < campos.length; k++) {
+      var c = campos[k];
+      if (c.type === "checkbox" ? c.checked : c.value) return true;
+    }
+    return false;
+  }
+
   function soltar(e, cancelado) {
     if (!arraste) return;
     var a = arraste; arraste = null;
@@ -230,7 +240,7 @@
       var r = livro.getBoundingClientRect();
       if (atual === 0) ir(1);
       else if (e.clientX < r.left) ir(atual - 1);          // toque na página da esquerda: volta
-      else if (folhas[atual].classList.contains("sem-toque")) return;
+      else if (folhas[atual].classList.contains("sem-toque") || formIniciado(folhas[atual])) return;
       else if (e.clientX < r.left + r.width * 0.3) ir(atual - 1);
       else if (atual < N - 1) ir(atual + 1);
       return;
@@ -249,9 +259,8 @@
   window.Livro = { proxima: function () { ir(atual + 1); }, atual: function () { return atual; } };
   // links dos botões da última página vêm de config.js
   (function () {
-    var c = window.CASAMENTO || {}, p = document.getElementById("presentear"), l = document.getElementById("lista");
+    var c = window.CASAMENTO || {}, p = document.getElementById("presentear");
     if (p && c.linkPresentear) p.href = c.linkPresentear;
-    if (l && c.linkLista) l.href = c.linkLista;
     var s = document.getElementById("som");
     if (s && window.SomLivro) {
       var pintarSom = function () { var on = SomLivro.ligado(); s.classList.toggle("mudo", !on); s.setAttribute("aria-pressed", on ? "true" : "false"); s.setAttribute("aria-label", "Som das páginas: " + (on ? "ligado" : "desligado")); };

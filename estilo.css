@@ -281,3 +281,20 @@ select:focus-visible,#rsvp input:focus-visible,.stepper button:focus-visible,.bo
 .maps-canto:hover,.maps-canto:focus-visible{transform:translateY(-2px);box-shadow:0 6px 12px rgba(70,55,25,.34),inset 0 0 0 2px rgba(255,255,255,.6)}
 .maps-canto:focus-visible{outline:2px solid #b08a3c;outline-offset:2px}
 .livro.aberto::after{content:"";position:absolute;right:100%;top:0;width:100%;height:100%;transform:translateZ(30px);cursor:pointer}
+
+/* botão de presente: fita dourada com laço */
+.presente{display:block;width:100%;max-width:calc(var(--u)*74);text-decoration:none;filter:drop-shadow(0 6px 7px rgba(80,58,18,.32));transition:transform .3s,filter .3s;-webkit-tap-highlight-color:transparent}
+.presente:hover,.presente:focus-visible{transform:translateY(-3px);filter:drop-shadow(0 10px 10px rgba(80,58,18,.36))}
+.presente:active{transform:translateY(1px)}
+.presente:focus-visible{outline:2px solid var(--azul-tinta);outline-offset:4px}
+.fita{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2.4);min-height:max(54px,calc(var(--u)*14));padding:calc(var(--u)*3) calc(var(--u)*8) calc(var(--u)*3) calc(var(--u)*6);overflow:hidden;
+  clip-path:polygon(0 0,100% 0,calc(100% - 15px) 50%,100% 100%,0 100%,15px 50%);
+  background:linear-gradient(180deg,#f1dc9f 0%,#d9b765 46%,#c39a45 54%,#e6cb85 100%)}
+.fita::before{content:"";position:absolute;inset:4px 20px;border-top:1px solid rgba(255,255,255,.75);border-bottom:1px solid rgba(120,86,24,.45);pointer-events:none}
+.fita::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:brilho-fita 5.5s ease-in-out 1.4s infinite}
+@keyframes brilho-fita{0%,62%{left:-40%}88%,100%{left:130%}}
+.laco{flex:none;display:grid;place-items:center;width:calc(var(--u)*9.5);min-width:32px;aspect-ratio:1;border-radius:50%;background:#2f4a66;box-shadow:0 0 0 2px #f6e6b4,0 0 0 3px #8c6a22}
+.laco svg{width:62%;height:62%;fill:#f3dc9a}
+.laco .no{fill:none;stroke:#f3dc9a;stroke-width:1.6;stroke-linejoin:round}
+.texto-p{position:relative;font-family:Cinzel,serif;font-weight:600;font-size:max(13px,calc(var(--u)*3.6));letter-spacing:.03em;line-height:1.2;white-space:nowrap;color:#22394f;text-shadow:0 1px 0 rgba(255,255,255,.55);text-align:left}
+@media (prefers-reduced-motion:reduce){.fita::after{animation:none;display:none}.presente{transition:none}}
