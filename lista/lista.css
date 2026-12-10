@@ -55,9 +55,6 @@ li.novo{animation:novo 6s ease-out}
 .voltar{text-align:center;margin-top:26px}
 @media (prefers-reduced-motion:reduce){li.novo{animation:none;background:rgba(214,178,86,.25)}}
 
-.som{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:5;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--ouro-escuro);background:rgba(253,249,242,.92);border:1px solid var(--ouro);box-shadow:0 3px 8px rgba(70,55,25,.22)}
-.som svg{width:22px;height:22px;fill:currentColor}.som .off{display:none}.som.mudo .on{display:none}.som.mudo .off{display:block}
-.som:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}.som[hidden]{display:none}
 
 /* ---------- lista da cerimonialista ---------- */
 .resumo{margin:14px auto 0;max-width:520px;text-align:center;font-family:Cinzel,serif;font-weight:600;font-size:1.02em;letter-spacing:.02em;color:var(--ouro-escuro)}
@@ -78,8 +75,9 @@ li.novo{animation:novo 6s ease-out}
 .p-linha.sim .estado{color:#2f6a3a;background:rgba(98,150,104,.16)}
 .p-linha.sim .estado .bola{background:#4f8f5a;box-shadow:inset 0 0 0 2px #4f8f5a;position:relative}
 .p-linha.sim .estado .bola::after{content:"";position:absolute;left:3px;top:1px;width:3px;height:6px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
-.p-linha.nao .estado{color:#7d5c1c;background:rgba(184,147,63,.15)}
-.p-linha.nao .estado .bola{border:2px solid #a8832f;background:transparent}
+.p-linha.nao .estado{color:#a3281e;background:rgba(200,70,55,.14)}
+.p-linha.nao .estado .bola{border:2px solid #c2402f;background:transparent}
+.p-linha.nao{box-shadow:inset 3px 0 0 rgba(194,64,47,.55);padding-left:10px;margin-left:-4px}
 .p-sub{margin-top:1px;font-size:.88em;font-style:italic;color:#5d7690}
 .p-fone{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
 .numero{font-weight:600;font-size:1em;letter-spacing:.01em;margin-right:2px;font-variant-numeric:tabular-nums}
